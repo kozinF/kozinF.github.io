@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Regional Agriculture & Livestock API Documentation</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1e40af;
+      --primary-light: #eff6ff;
+      --get-bg: #dbeafe;
+      --get-text: #1d4ed8;
+      --post-bg: #dcfce7;
+      --post-text: #15803d;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --accent: #0f766e;
+      --warn-bg: #fef3c7;
+      --warn-border: #f59e0b;
+      --warn-text: #92400e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 28px 28px 24px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    header .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #93c5fd;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    header h1 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      font-size: 14px;
+      color: #cbd5e1;
+      max-width: 780px;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .meta-chip {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      color: #f8fafc;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      background: #f8fafc;
+    }
+
+    .endpoint-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .badge-get { background: var(--get-bg); color: var(--get-text); }
+    .badge-post { background: var(--post-bg); color: var(--post-text); }
+
+    .endpoint-desc {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .card-body {
+      padding: 16px 18px;
+    }
+
+    .card-body h3 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin: 14px 0 8px;
+    }
+
+    .card-body h3:first-child {
+      margin-top: 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: #f1f5f9;
+      font-weight: 600;
+      color: #334155;
+      font-size: 12px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+
+    .code-wrap {
+      position: relative;
+      margin-top: 6px;
+    }
+
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 12px;
+      line-height: 1.5;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #f8fafc;
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .callout {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn-border);
+      color: var(--warn-text);
+      padding: 12px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+
+    .callout strong { color: #78350f; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .info-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .info-box h3 {
+      font-size: 14px;
+      margin-bottom: 8px;
+      color: var(--primary);
+    }
+
+    .info-box ul {
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .info-box li { margin-bottom: 5px; }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 20px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="eyebrow">OpenAPI 3.1 &bull; REST API Reference</div>
+      <h1>Regional Crop Yields &amp; Livestock Populations API</h1>
+      <p>
+        Unified REST API documentation for querying, summarizing, and ingesting regional agricultural production
+        and livestock population statistics by administrative district and time period.
+      </p>
+      <div class="meta-bar">
+        <span class="meta-chip">Version: 1.0.0</span>
+        <span class="meta-chip">Base URL: https://api.example.go.id/api/v1</span>
+        <span class="meta-chip">Auth: Bearer JWT</span>
+        <span class="meta-chip">Errors: application/problem+json</span>
+      </div>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" onclick="showTab('crop', this)">Crop Yields</button>
+      <button class="tab-btn" onclick="showTab('livestock', this)">Livestock Populations</button>
+      <button class="tab-btn" onclick="showTab('reference', this)">Reference &amp; Conventions</button>
+    </div>
+
+    <!-- CROP YIELDS PANEL -->
+    <section id="tab-crop" class="panel active">
+      <div class="callout">
+        <strong>Aggregation rule:</strong> Never average <code>productivity_tons_per_ha</code> directly. Always compute weighted productivity as <code>SUM(yield_tons) / NULLIF(SUM(harvested_area_ha), 0)</code>.
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="endpoint-title">
+            <span class="badge badge-get">GET</span>
+            <span>/api/v1/crop-yields</span>
+          </div>
+          <span class="endpoint-desc">Query paginated crop yield records</span>
+        </div>
+        <div class="card-body">
+          <h3>Query Parameters</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Type</th>
+                <th>Description</th>
+                <th>Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>granularity</code></td>
+                <td>enum</td>
+                <td><code>monthly</code>, <code>quarterly</code>, <code>seasonal</code>, <code>annual</code></td>
+                <td><code>seasonal</code></td>
+              </tr>
+              <tr>
+                <td><code>period</code></td>
+                <td>string</td>
+                <td>Exact period code (mutually exclusive with <code>period_from</code>/<code>period_to</code>)</td>
+                <td><code>2026-MT1</code></td>
+              </tr>
+              <tr>
+                <td><code>period_from</code> / <code>period_to</code></td>
+                <td>string</td>
+                <td>Range filter for multi-period time series</td>
+                <td><code>2025-MT1</code> .. <code>2026-MT2</code></td>
+              </tr>
+              <tr>
+                <td><code>district_id</code></td>
+                <td>string</td>
+                <td>Comma-separated administrative district codes</td>
+                <td><code>34.01.040,34.01.050</code></td>
+              </tr>
+              <tr>
+                <td><code>commodity</code></td>
+                <td>string</td>
+                <td>Canonical commodity slug</td>
+                <td><code>padi</code></td>
+              </tr>
+              <tr>
+                <td><code>status</code></td>
+                <td>enum</td>
+                <td><code>forecast</code>, <code>preliminary</code>, <code>actual</code></td>
+                <td><code>actual</code></td>
+              </tr>
+              <tr>
+                <td><code>sort</code></td>
+                <td>string</td>
+                <td>Sort field (prefix <code>-</code> for descending)</td>
+                <td><code>-yield_tons</code></td>
+              </tr>
+              <tr>
+                <td><code>page</code> / <code>per_page</code></td>
+                <td>integer</td>
+                <td>Pagination controls (max <code>per_page=200</code>, default <code>50</code>)</td>
+                <td><code>page=1&amp;per_page=50</code></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Example Request</h3>
+          <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre>GET /api/v1/crop-yields?granularity=seasonal&amp;period_from=2025-MT1&amp;period_to=2026-MT2&amp;district_id=34.01.040&amp;commodity=padi&amp;status=actual
+Authorization: Bearer &lt;token&gt;
+Accept: application/json</pre>
+          </div>
+
+          <h3>Example Response (200 OK)</h3>
+          <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre>{
+  "data": [
+    {
+      "id": 1042,
+      "period": {
+        "granularity": "seasonal",
+        "code": "2026-MT1",
+        "start_date": "2026-01-01",
+        "end_date": "2026-04-30"
+      },
+      "district": {
+        "id": "34.01.040",
+        "name": "Wates",
+        "parent_name": "Kulon Progo"
+      },
+      "commodity": {
+        "code": "padi",
+        "label": "Padi Sawah"
+      },
+      "metrics": {
+        "harvested_area_ha": 1420.5,
+        "yield_tons": 8594.02,
+        "productivity_tons_per_ha": 6.05
+      },
+      "status": "actual",
+      "source": {
+        "agency": "Dinas Pertanian dan Peternakan",
+        "updated_at": "2026-06-15T08:30:00Z"
+      }
+    }
+  ],
+  "meta": {
+    "units": {
+      "harvested_area_ha": "hectare",
+      "yield_tons": "metric_ton",
+      "productivity_tons_per_ha": "metric_ton_per_hectare"
+    },
+    "aggregation_note": "Weighted productivity = sum(yield_tons) / sum(harvested_area_ha)"
+  },
+  "pagination": { "page": 1, "per_page": 50, "total_items": 1, "total_pages": 1 }
+}</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="endpoint-title">
+            <span class="badge badge-get">GET</span>
+            <span>/api/v1/crop-yields/summary</span>
+          </div>
+          <span class="endpoint-desc">Aggregated totals &amp; weighted productivity</span>
+        </div>
+        <div class="card-body">
+          <p style="font-size:13px;color:var(--muted);margin-bottom:8px;">
+            Requires <code>granularity</code>, <code>period_from</code>, and <code>period_to</code>. Supports
+            <code>group_by</code> values: <code>district</code>, <code>period</code>, <code>commodity</code>,
+            <code>district,period</code>, <code>commodity,period</code>.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="endpoint-title">
+            <span class="badge badge-post">POST</span>
+            <span>/api/v1/crop-yields/batch</span>
+          </div>
+          <span class="endpoint-desc">Idempotent batch upsert (up to 500 items)</span>
+        </div>
+        <div class="card-body">
+          <p style="font-size:13px;color:var(--muted);margin-bottom:8px;">
+            Requires header <code>Idempotency-Key: &lt;uuid&gt;</code>. Upserts on natural key
+            <code>(district_id, granularity, period_code, commodity_code, status)</code>.
+          </p>
+          <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre>{
+  "items": [
+    {
+      "district_id": "34.01.040",
+      "granularity": "seasonal",
+      "period_code": "2026-MT1",
+      "commodity_code": "padi",
+      "harvested_area_ha": 1420.5,
+      "yield_tons": 8594.02,
+      "status": "actual"
+    }
+  ]
+}</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVESTOCK PANEL -->
+    <section id="tab-livestock" class="panel">
+      <div class="callout">
+        <strong>Snapshot vs. flow rule:</strong> <code>population_head</code> is a stock snapshot at <code>period_end</code> and is <strong>non-additive across time</strong>. Use the latest snapshot in a range and <code>SUM()</code> only across disjoint districts. Flow metrics (<code>births_head</code>, <code>slaughter_or_sales_head</code>, <code>deaths_head</code>) sum across periods.
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="endpoint-title">
+            <span class="badge badge-get">GET</span>
+            <span>/api/v1/livestock-populations</span>
+          </div>
+          <span class="endpoint-desc">Query paginated livestock population snapshots &amp; flows</span>
+        </div>
+        <div class="card-body">
+          <h3>Query Parameters</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Type</th>
+                <th>Description</th>
+                <th>Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>granularity</code></td>
+                <td>enum</td>
+                <td><code>monthly</code>, <code>quarterly</code>, <code>seasonal</code>, <code>annual</code></td>
+                <td><code>quarterly</code></td>
+              </tr>
+              <tr>
+                <td><code>period</code></td>
+                <td>string</td>
+                <td>Exact period code (mutually exclusive with <code>period_from</code>/<code>period_to</code>)</td>
+                <td><code>2026-Q4</code></td>
+              </tr>
+              <tr>
+                <td><code>period_from</code> / <code>period_to</code></td>
+                <td>string</td>
+                <td>Range filter for multi-period time series</td>
+                <td><code>2025-Q1</code> .. <code>2026-Q4</code></td>
+              </tr>
+              <tr>
+                <td><code>district_id</code></td>
+                <td>string</td>
+                <td>Comma-separated administrative district codes</td>
+                <td><code>34.01.040</code></td>
+              </tr>
+              <tr>
+                <td><code>species</code></td>
+                <td>string</td>
+                <td>Canonical species slug</td>
+                <td><code>sapi_potong</code></td>
+              </tr>
+              <tr>
+                <td><code>status</code></td>
+                <td>enum</td>
+                <td><code>forecast</code>, <code>preliminary</code>, <code>actual</code></td>
+                <td><code>actual</code></td>
+              </tr>
+              <tr>
+                <td><code>include_breakdown</code></td>
+                <td>boolean</td>
+                <td>Include optional sex/age breakdown object when available</td>
+                <td><code>true</code></td>
+              </tr>
+              <tr>
+                <td><code>sort</code></td>
+                <td>string</td>
+                <td>Sort field (default <code>-period_end</code>)</td>
+                <td><code>-population_head</code></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Example Request</h3>
+          <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre>GET /api/v1/livestock-populations?granularity=quarterly&amp;period_from=2025-Q1&amp;period_to=2026-Q4&amp;district_id=34.01.040&amp;species=sapi_potong&amp;include_breakdown=true
+Authorization: Bearer &lt;token&gt;
+Accept: application/json</pre>
+          </div>
+
+          <h3>Example Response (200 OK)</h3>
+          <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre>{
+  "data": [
+    {
+      "id": 2088,
+      "period": {
+        "granularity": "quarterly",
+        "code": "2026-Q4",
+        "start_date": "2026-10-01",
+        "end_date": "2026-12-31",
+        "measurement_type": "stock_snapshot"
+      },
+      "district": {
+        "id": "34.01.040",
+        "name": "Wates",
+        "parent_name": "Kulon Progo"
+      },
+      "species": {
+        "code": "sapi_potong",
+        "label": "Sapi Potong",
+        "category": "ruminansia_besar"
+      },
+      "metrics": {
+        "population_head": 12480,
+        "household_keepers": 3190,
+        "births_head": 410,
+        "slaughter_or_sales_head": 525,
+        "deaths_head": 18
+      },
+      "breakdown": {
+        "by_sex_age": {
+          "male_adult": 2110,
+          "female_adult": 7840,
+          "calves": 2530
+        }
+      },
+      "status": "actual",
+      "source": {
+        "agency": "Dinas Pertanian dan Peternakan",
+        "updated_at": "2026-12-20T09:00:00Z"
+      }
+    }
+  ],
+  "meta": {
+    "units": {
+      "population_head": "head",
+      "household_keepers": "household",
+      "births_head": "head",
+      "slaughter_or_sales_head": "head",
+      "deaths_head": "head"
+    },
+    "aggregation_note": "Use latest snapshot per period and SUM(population_head) across disjoint districts."
+  },
+  "pagination": { "page": 1, "per_page": 50, "total_items": 1, "total_pages": 1 }
+}</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="endpoint-title">
+            <span class="badge badge-get">GET</span>
+            <span>/api/v1/livestock-populations/summary</span>
+          </div>
+          <span class="endpoint-desc">Latest stock snapshot &amp; summed herd flows</span>
+        </div>
+        <div class="card-body">
+          <p style="font-size:13px;color:var(--muted);">
+            Requires <code>granularity</code>, <code>period_from</code>, and <code>period_to</code>. Supports
+            <code>group_by</code> values: <code>district</code>, <code>species</code>, <code>district,period</code>, <code>species,period</code>.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="endpoint-title">
+            <span class="badge badge-post">POST</span>
+            <span>/api/v1/livestock-populations/batch</span>
+          </div>
+          <span class="endpoint-desc">Idempotent batch upsert (up to 500 items)</span>
+        </div>
+        <div class="card-body">
+          <p style="font-size:13px;color:var(--muted);">
+            Requires header <code>Idempotency-Key: &lt;uuid&gt;</code>. Upserts on natural key
+            <code>(district_id, granularity, period_code, species_code, status)</code>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- REFERENCE PANEL -->
+    <section id="tab-reference" class="panel">
+      <div class="grid-2">
+        <div class="info-box">
+          <h3>Reference Endpoints</h3>
+          <ul>
+            <li><code>GET /api/v1/districts?active_on=YYYY-MM-DD</code> — Returns valid administrative districts with official BPS/Kemendagri codes.</li>
+            <li><code>GET /api/v1/livestock-species</code> — Returns canonical livestock species slugs, labels, and categories.</li>
+          </ul>
+        </div>
+
+        <div class="info-box">
+          <h3>Caching &amp; Revisioning</h3>
+          <ul>
+            <li>All <code>GET</code> endpoints return <code>ETag</code> for conditional requests (<code>If-None-Match</code>).</li>
+            <li>Official figures progress from <code>forecast</code> &rarr; <code>preliminary</code> &rarr; <code>actual</code>.</li>
+            <li>All responses include <code>source.updated_at</code> (ISO 8601 UTC).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <div class="card-header">
+          <div class="endpoint-title">Error Responses (RFC 9457 / Problem Details)</div>
+          <span class="endpoint-desc">Content-Type: application/problem+json</span>
+        </div>
+        <div class="card-body">
+          <table>
+            <thead>
+              <tr>
+                <th>Status</th>
+                <th>Meaning</th>
+                <th>Common Cause</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>400 Bad Request</code></td>
+                <td>Invalid query syntax</td>
+                <td>Passing both <code>period</code> and <code>period_from</code>/<code>period_to</code></td>
+              </tr>
+              <tr>
+                <td><code>422 Unprocessable Entity</code></td>
+                <td>Semantic validation failed</td>
+                <td>Unknown <code>district_id</code>, <code>commodity</code>, or <code>period_to &lt; period_from</code></td>
+              </tr>
+              <tr>
+                <td><code>429 Too Many Requests</code></td>
+                <td>Rate limit exceeded</td>
+                <td>Wait for duration in <code>Retry-After</code> header</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre>{
+  "type": "https://api.example.go.id/errors/validation",
+  "title": "Unprocessable Entity",
+  "status": 422,
+  "detail": "One or more query parameters failed validation.",
+  "errors": [
+    { "field": "period_to", "message": "period_to must be on or after period_from." }
+  ]
+}</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Regional Crop Yields &amp; Livestock Populations API &bull; OpenAPI 3.1.0 &bull; Self-contained embed for Google Sites
+    </footer>
+  </div>
+
+  <script>
+    function showTab(name, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function copyCode(btn) {
+      const pre = btn.nextElementSibling;
+      navigator.clipboard.writeText(pre.innerText).then(() => {
+        const orig = btn.innerText;
+        btn.innerText = 'Copied!';
+        setTimeout(() => { btn.innerText = orig; }, 1400);
+      });
+    }
+  </script>
+</body>
+</html>

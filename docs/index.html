@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Documentation — kozinF</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #111111;
+        --text: #ffffff;
+        --muted: #a3a3a3;
+        --line: #2a2a2a;
+        --blue: #2563eb;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      .shell {
+        width: 100%;
+        min-height: 100vh;
+        margin: 0;
+        padding: 28px clamp(20px, 5vw, 72px) 64px;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 72px;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .back {
+        font-size: 0.9rem;
+        font-weight: 700;
+      }
+
+      .back:hover,
+      .back:focus-visible,
+      .doc-card:hover h2,
+      .doc-card:focus-visible h2 {
+        color: var(--blue);
+      }
+
+      h1 {
+        margin: 0 0 32px;
+        font-size: clamp(2.5rem, 8vw, 5rem);
+        letter-spacing: -0.06em;
+      }
+
+      .doc-list {
+        display: grid;
+        border-top: 1px solid var(--line);
+      }
+
+      .doc-card {
+        display: grid;
+        grid-template-columns: 56px 1fr auto;
+        align-items: center;
+        gap: 18px;
+        min-height: 116px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .number {
+        color: var(--muted);
+        font-size: 0.78rem;
+        font-weight: 800;
+      }
+
+      .doc-card h2 {
+        margin: 0 0 6px;
+        font-size: clamp(1.15rem, 3vw, 1.55rem);
+        transition: color 160ms ease;
+      }
+
+      .doc-card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .arrow {
+        font-size: 1.5rem;
+        transition: transform 160ms ease;
+      }
+
+      .doc-card:hover .arrow,
+      .doc-card:focus-visible .arrow {
+        transform: translateX(6px);
+      }
+
+      @media (max-width: 600px) {
+        .shell { padding: 20px 14px 48px; }
+        header { margin-bottom: 48px; }
+        .doc-card {
+          grid-template-columns: 38px 1fr auto;
+          gap: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header>
+        <a class="back" href="../">← kozinF</a>
+      </header>
+
+      <main>
+        <h1>Documentation</h1>
+        <div class="doc-list">
+          <a class="doc-card" href="agri_api.html">
+            <span class="number">01</span>
+            <div>
+              <h2>Regional Agriculture &amp; Livestock API</h2>
+              <p>agri_api.html</p>
+            </div>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="doc-card" href="kode_padukuhan_kulon_progo_2022.html">
+            <span class="number">02</span>
+            <div>
+              <h2>Kode Padukuhan Kulon Progo 2022</h2>
+              <p>kode_padukuhan_kulon_progo_2022.html</p>
+            </div>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
